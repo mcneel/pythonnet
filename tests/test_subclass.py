@@ -284,6 +284,30 @@ def test_type_call_without_module():
     TestNewClass = types.new_class("TestNewClassWithoutModule", (System.Object,))
     assert isinstance(TestNewClass(), System.Object)
 
+
+def test_type_call_subclass_passed_as_base():
+    """Subclasses made by type(...) and types.new_class() pass to .NET methods taking the base type"""
+    import types
+
+    def foo(self):
+        return "TypeCall"
+
+    def return_list(self):
+        l = List[str]()
+        l.Add("X")
+        return l
+
+    body = {"foo": foo, "return_list": return_list}
+    TestTypeCall = type("TestTypeCallAsBase", (SubClassTest,), dict(body))
+    TestNewClass = types.new_class("TestNewClassAsBase", (SubClassTest,),
+                                   exec_body=lambda ns: ns.update(body))
+
+    for cls in (TestTypeCall, TestNewClass):
+        ob = cls()
+        assert FunctionsTest.pass_through(ob) is ob
+        assert FunctionsTest.test_foo(ob) == "TypeCall"
+        assert list(SubClassTest.test_list(ob)) == ["X"]
+
 # def test_construction_from_clr():
 #     import clr
 #     calls = []
