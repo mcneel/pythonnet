@@ -275,6 +275,15 @@ def test_namespace_and_no_init():
     t = TestX()
     assert t.q == 1
 
+
+def test_type_call_without_module():
+    """type(...) and types.new_class() give no __module__; used to abort the process"""
+    import types
+    TestTypeCall = type("TestTypeCallWithoutModule", (System.Object,), {"q": 1})
+    assert TestTypeCall().q == 1
+    TestNewClass = types.new_class("TestNewClassWithoutModule", (System.Object,))
+    assert isinstance(TestNewClass(), System.Object)
+
 # def test_construction_from_clr():
 #     import clr
 #     calls = []
