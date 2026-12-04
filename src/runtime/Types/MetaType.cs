@@ -171,7 +171,8 @@ namespace Python.Runtime
             {
                 using (var clsDict = new PyDict(dict))
                 {
-                    if (!clsDict.HasKey("__namespace__"))
+                    // type(name, bases, {}) and types.new_class() reach here without __module__
+                    if (!clsDict.HasKey("__namespace__") && clsDict.HasKey("__module__"))
                     {
                         clsDict["__namespace__"] =
                             (clsDict["__module__"].ToString()).ToPython();
