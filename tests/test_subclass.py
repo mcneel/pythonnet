@@ -276,6 +276,7 @@ def test_namespace_and_no_init():
     assert t.q == 1
 
 
+# regression test for https://mcneel.myjetbrains.com/youtrack/issue/RH-100957
 def test_type_call_without_module():
     """type(...) and types.new_class() give no __module__; used to abort the process"""
     import types
@@ -285,6 +286,7 @@ def test_type_call_without_module():
     assert isinstance(TestNewClass(), System.Object)
 
 
+# regression test for https://mcneel.myjetbrains.com/youtrack/issue/RH-100957
 def test_type_call_subclass_passed_as_base():
     """Subclasses made by type(...) and types.new_class() pass to .NET methods taking the base type"""
     import types
