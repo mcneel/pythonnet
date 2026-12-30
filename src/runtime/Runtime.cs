@@ -52,6 +52,8 @@ namespace Python.Runtime
         // RV-1505: True on iOS and Mac Catalyst.
         internal static readonly bool IsIOS = RuntimeInformation.IsOSPlatform(OSPlatform.Create("IOS"));
 
+        internal static readonly bool IsAndroid = RuntimeInformation.IsOSPlatform(OSPlatform.Create("ANDROID"));
+
         internal static Version InteropVersion { get; }
             = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
 

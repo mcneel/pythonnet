@@ -27,7 +27,7 @@ namespace Python.Runtime.Platform
                 {
                     if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                         _instance = new WindowsLoader();
-                    else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+                    else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || Runtime.IsAndroid)
                         _instance = new PosixLoader(LinuxLibDL.GetInstance());
                     // RV-1505: iOS shares Darwin's dlopen flags and RTLD_DEFAULT.
                     else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX) || Runtime.IsIOS)
