@@ -100,8 +100,8 @@ namespace Python.Runtime
             Assembly assembly = args.LoadedAssembly;
 
             // RV-1505: On iOS, asking a code-generated (dynamic) assembly whether it is ReflectionOnly throws, because Mono never implemented it.
-            // Modern .NET has no reflection-only assemblies anyway, so skip the question on iOS.
-            if (!Runtime.IsIOS && assembly.ReflectionOnly)
+            // Modern .NET has no reflection-only assemblies anyway, so skip the question on iOS and Android.
+            if (!Runtime.IsIOS && !Runtime.IsAndroid && assembly.ReflectionOnly)
             {
                 return;
             }
@@ -485,7 +485,7 @@ namespace Python.Runtime
                 }
                 // RV-1505: On iOS, an assembly can reference libraries the app doesn't include, so some of its types fail to load.
                 // Keep the types that did load instead of losing the whole assembly.
-                catch (ReflectionTypeLoadException exc) when (Runtime.IsIOS)
+                catch (ReflectionTypeLoadException exc) when (Runtime.IsIOS || Runtime.IsAndroid)
                 {
                     return exc.Types.Where(x => x != null && x.IsVisible && IsExported(x)).ToArray();
                 }
